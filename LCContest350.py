@@ -240,8 +240,93 @@ class LCContest355:
             #         break
             # i = k
         return res
+class LCContest356:
+    def countCompleteSubarrays(self, nums: List[int]) -> int:
+        types = len(set(nums))
+        n = len(nums)
+        i = 0
+        co = collections.Counter()
+        res = 0
+        for j in range(n):
+            co[nums[j]] += 1
+            while len(co) >= types:
+                res += n-j
+                co[nums[i]] -= 1
+                if co[nums[i]] <= 0:
+                    co.pop(nums[i])
+                i += 1
+        return res
+    def merge(self, s1, s2):
+        if s2 in s1:
+            return s1
+        for i in range(len(s1)):
+            if s2.startswith(s1[i:]):
+                return s1[:i] + s2
+        return s1 + s2
+    @functools.cache
+    def minimumString(self, a: str, b: str, c: str) -> str:
+        return sorted([
+      self.merge(self.merge(a, b), c),
+      self.merge(self.merge(b, a), c),
+      self.merge(self.merge(c, b), a),
+      self.merge(self.merge(b, c), a),
+      self.merge(self.merge(a, c), b),
+      self.merge(self.merge(c, a), b)], key=lambda x: (len(x), x))[0]
+class LCContest357:
+    def finalString(self, s: str) -> str:
+        out = []
+        for c in s:
+            if c == 'i':
+                out.reverse()
+            else:
+                out.append(c)
+        return ''.join(out)
+    def canSplitArray(self, nums: List[int], m: int) -> bool:
+        n = len(nums)
+        if n <= 2:
+            return True
+        for i in range(n-1):
+            if nums[i] + nums[i+1] >= m:
+                return True
+        return False
+    def maximumSafenessFactor(self, grid: List[List[int]]) -> int:
+        A = []  # thieves
+        m, n = len(grid), len(grid[0])
+        for i in range(m):
+            for j in range(n):
+                if grid[i][j] == 1:
+                    A.append([i, j])
+        visited = [[0 for j in range(n)] for i in range(m)]
+        distance = [[0 for j in range(n)] for i in range(m)]
+        # find the minimum mahatten distance of each cell to theives
+        depth = 0
+        while A:
+            B = []
+            for i, j in A:
+                if not visited[i][j]:
+                    visited[i][j] = 1
+                    distance[i][j] = depth
+                    for x, y in [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]]:
+                        if 0 <= x < m and 0 <= y < n:
+                            B.append([x, y])
+            A = B
+            depth += 1
+        # start from 0,0 and use dijkstra
+        visited = [[0 for j in range(n)] for i in range(m)]
+        pq = [[-distance[0][0], 0, 0]]
+        while pq:
+            dis, i, j = heapq.heappop(pq)
+            if visited[i][j]:
+                continue
+            visited[i][j] = 1
+            if i == m - 1 and j == n - 1:
+                return -dis
+            for x, y in [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]]:
+                if 0 <= x < m and 0 <= y < n:
+                    heapq.heappush(pq, [-min(-dis, distance[x][y]), x, y])
+        return -1
 
 print(type(round(2.9)))
 co = collections.Counter()
-a = co[0]
-print('@111@'.split('@'))
+a = LCContest356().countCompleteSubarrays([1,2,3,4])
+print([1,2,3].reverse())
