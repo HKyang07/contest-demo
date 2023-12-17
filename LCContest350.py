@@ -5,8 +5,14 @@ import bisect
 import itertools
 import math
 import functools
-from typing import List, Dict
+import sys
+from typing import List, Dict, Optional
 #import requests
+
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
 
 class LCContest351:
     def countBeautifulPairs(self, nums: List[int]) -> int:
@@ -325,8 +331,51 @@ class LCContest357:
                 if 0 <= x < m and 0 <= y < n:
                     heapq.heappush(pq, [-min(-dis, distance[x][y]), x, y])
         return -1
+class LCContest358:
+    def maxSum(self, nums: List[int]) -> int:
+        digit_max_num = collections.defaultdict(int)
+        res = -1
+        for x in nums:
+            maxd = max(str(x))
+            if maxd in digit_max_num:
+                res = max(res, digit_max_num[maxd]+x)
+            digit_max_num[maxd] = max(digit_max_num[maxd], x)
+        return res
+    def doubleIt(self, head: Optional[ListNode]) -> Optional[ListNode]:
+        sys.set_int_max_str_digits(0)
+        cur = head
+        num = 0
+        while cur:
+            num = num*10+cur.val
+            cur = cur.next
+        dummy = cur = ListNode()
+        for c in str(num*2):
+            cur.next = ListNode(int(c), None)
+            cur = cur.next
+        return dummy.next
+    def minAbsoluteDifference(self, nums: List[int], x: int) -> int:
+        q = []
+        res = float('inf')
+        for i in range(x, len(nums)):
+            bisect.insort(q, nums[i-x])
+            k = bisect.bisect(q, nums[i])
+            l = q[k-1] if k > 0 else float('-inf')
+            r = q[k] if k < len(q) else float('inf')
+            res = min(res, nums[i]-l, r-nums[i])
+        return res
+        # nums = sorted((val, idx) for idx, val in enumerate(nums))
+        # st1, st2, res =[], [], float('inf')
+        # for val, idx in nums:
+        #     heapq.heappush(st1, (idx, val))
+        #     heapq.heappush(st2, (-idx, val))
+        #     while st1 and st1[0][0]+x <= idx:
+        #         res = min(res, val-heapq.heappop(st1)[1])
+        #     while st2 and -st2[0][0]-x >= idx:
+        #         res = min(res, val-heapq.heappop(st2)[1])
+        # return res
 
 print(type(round(2.9)))
 co = collections.Counter()
 a = LCContest356().countCompleteSubarrays([1,2,3,4])
-print([1,2,3].reverse())
+print(bisect.bisect([1,3,4,5,6],10))
+print(float('inf')+float('inf'))
