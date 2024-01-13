@@ -37,3 +37,19 @@ class DP_prac:
         if dp[amount] == float('inf'):  # 如果最终背包容量的最小硬币数量仍为正无穷大，表示无解
             return -1
         return dp[amount]  # 返回背包容量为amount时的最小硬币数量
+    # https://leetcode.cn/problems/partition-equal-subset-sum/
+    def canPartition(self, nums: List[int]) -> bool:
+        n = len(nums)
+        target = sum(nums)
+        if target&1 or n <= 1:
+            return False
+        target >>= 1
+        dp = [False]*(target+1)
+        dp[0] = True
+        for i in range(0, n):
+            for j in range(target, nums[i]-1, -1):
+                dp[j] = dp[j] or dp[j-nums[i]]
+        return dp[-1]
+
+print(DP_prac().canPartition([1,5,10,6]))
+q = [1,2,3]

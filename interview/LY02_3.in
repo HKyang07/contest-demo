@@ -1,0 +1,15 @@
+2
+Lotte 100 200
+Macdn 1000 -200
+2020-03-04 09:30 set_available Bob 50 -10
+2020-03-04 09:33 set_available Jane 830 100
+2020-03-04 10:02 order Lotte 2000 200 100
+2020-03-04 10:10 set_available Kate 2030 100
+2020-03-04 10:11 set_max_delivery_time Kate 10
+2020-03-04 10:22 order Macdn 2000 200 100
+2020-03-04 10:30 set_unavailable Kate
+2020-03-04 10:32 order Lotte 2000 200 100
+2020-03-04 10:40 set_available Kate 900 0
+2020-03-04 10:52 order Lotte 2000 200 100
+2020-03-04 23:59 calculate_sales Lotte 2020-03-04 00:00 2020-03-04 24:00
+2020-03-05 00:00 calculate_wages Kate 2020-03-04 09:00 2020-03-04 12:00
