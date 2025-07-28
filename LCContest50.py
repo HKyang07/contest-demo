@@ -427,8 +427,8 @@ class Solution57:
         return [[email_to_name[root]] + sorted(emails) for (root, emails) in trees.items()]
 
     # https://leetcode.com/problems/remove-comments/
-    def removeComments(self, source: List[str]) -> List[str]:
-        return filter(None, re.sub('//.*|/\*(.|\n)*?\*/', '', '\n'.join(source)).split('\n'))
+    # def removeComments(self, source: List[str]) -> List[str]:
+    #     return filter(None, re.sub('//.*|/\*(.|\n)*?\*/', '', '\n'.join(source)).split('\n'))
     # //.*     # matches single line comments
     # |        # 'or' operator
     # /\*      # matches '/*',
@@ -792,8 +792,37 @@ class Solution68:
         pass
 class Solution69:
     #not done
-    co = collections.Counter([])
-    pass
+    def numJewelsInStones(self, jewels: str, stones: str) -> int:
+        jset = set(jewels)
+        res = 0
+        for s in stones:
+            if s in jset:
+                res += 1
+        return res
+    def isIdealPermutation(self, nums: List[int]) -> bool:
+        if len(nums) < 3:
+            return True
+        cap = nums[0]
+        for i in range(2, len(nums)):
+            if nums[i] < cap:
+                return False
+            cap = max(cap, nums[i-1])
+        return True
+class Solution70:
+    def kthGrammar(self, n: int, k: int) -> int:
+        root = 0
+        for i in range(n-2, -1, -1):
+            if k > 2**i:
+                root = 1 - root
+                k -= 2**i
+                if k == 1:
+                    return root
+                elif k == 2:
+                    return 1 - root
+        if k == 1:
+            return root
+        elif k == 2:
+            return 1 - root
 
 class SolutionTry:
     def myfunc(self):
@@ -807,11 +836,12 @@ class SolutionTry:
         infunc(123)
         print(a)
 
-print(Solution67().countPrimeSetBits(1,100))
-print(max('1234','123'))
+print(Solution69())
+print(sorted(['abcd', 'abc']), 'ab'> 'a', sorted('cbadt'))
+print('abcd'[::-1])
 co = collections.Counter('zxxxcvbanm')
 sco = collections.Counter('zxxcvbanmzkkk')
 nco = sco - co
 print(list(nco.items()))
 a = [1, 2, 2, 2, 3, 4]
-print(int(2.9))
+#print("here,", SolutionTry().myfunc())
